@@ -1,0 +1,7 @@
+# Només es publica la web: index.html, css, js i assets
+/*
+!/.gitignore
+!/index.html
+!/css/
+!/js/
+!/assets/

@@ -1,0 +1,158 @@
+/* HORUS SPORTSWEAR · disseny «Maison»
+   Estructura de casa de moda: logotip centrat, una imatge de campanya gran,
+   el text centrat a sota, dos blocs per entrar a cada línia i les peces en graella.
+   Blanc, tinta gairebé negra, un gris pedra i una lletra fina amb aire. */
+:root {
+  --fons: #fff;
+  --tinta: #1a1a1a;
+  --suau: #6b6b6b;
+  --ratlla: #e4e2de;
+  --pedra: #f6f5f3;
+  --negre: #000;
+  --focus: #0a66ff;
+  --lletra: "Jost", "Futura", "Century Gothic", "Helvetica Neue", Arial, sans-serif;
+  --marge: clamp(20px, 3.2vw, 48px);
+  --cap: 104px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--cap); }
+body { margin: 0; background: var(--fons); color: var(--tinta); font: 300 17px/1.55 var(--lletra); letter-spacing: .02em; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+h1, h2, h3, h4 { font-weight: 400; }
+ul, ol { padding: 0; list-style: none; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button { font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; text-align: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.salta { position: absolute; left: -999px; }
+.salta:focus { left: 8px; top: 8px; z-index: 30; background: var(--tinta); color: #fff; padding: 8px 12px; }
+.pendent { font-size: .8em; padding: 1px 9px; border: 1px solid currentColor; border-radius: 99px; margin-right: 4px; white-space: nowrap; }
+
+/* Emblema: retall del logotip del document (os sobre negre) */
+.falco { display: block; aspect-ratio: 675 / 340; background: url(../assets/logo-horus.png) 50% 36.5% / 228% auto no-repeat; }
+.falco.tinta { filter: invert(1); mix-blend-mode: multiply; }
+
+/* Botons de vora fina */
+.pill { display: inline-block; border: 1px solid var(--tinta); border-radius: 40px; padding: 10px 28px; font-weight: 400; font-size: 15px; text-decoration: none; transition: background .2s, color .2s; }
+.pill:hover, .pill[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+.pills { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+/* ---------- Capçalera ---------- */
+.cap { position: sticky; top: 0; z-index: 20; background: var(--fons); border-bottom: 1px solid var(--ratlla); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 var(--marge); }
+.marca { grid-column: 2; padding: 12px 0 6px; isolation: isolate; }
+.marca .falco { width: 96px; }
+#idioma { grid-column: 3; justify-self: end; display: flex; gap: 4px; font-size: 14px; }
+#idioma button { padding: 6px 4px; color: var(--suau); }
+#idioma button[aria-pressed="true"] { color: var(--tinta); text-decoration: underline; text-underline-offset: 5px; }
+.cap nav { grid-column: 1 / -1; display: flex; justify-content: center; gap: clamp(18px, 3vw, 40px); overflow-x: auto; scrollbar-width: none; }
+.cap nav a { font-size: 14px; line-height: 40px; text-decoration: none; white-space: nowrap; }
+.cap nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+@media (max-width: 720px) { .cap nav { justify-content: flex-start; } }
+
+/* ---------- Portada ---------- */
+.camp { background: var(--negre); height: min(68svh, 640px); min-height: 320px; display: flex; align-items: center; justify-content: center; }
+.camp img { height: 78%; width: auto; max-width: 86%; object-fit: contain; }
+.peu-camp { text-align: center; padding: clamp(28px, 4vw, 44px) var(--marge) clamp(56px, 8vw, 96px); }
+.peu-camp small { display: block; font-size: 14px; margin-bottom: 6px; }
+.peu-camp h1 { font-size: clamp(28px, 3.6vw, 44px); line-height: 1.2; margin-bottom: 24px; text-wrap: balance; }
+
+.parell { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 0 var(--marge) clamp(40px, 6vw, 80px); }
+.tria { display: block; text-align: center; }
+.tria .tela { display: grid; place-items: center; aspect-ratio: 4 / 5; overflow: hidden; }
+.tria[data-linia="con"] .tela { background: var(--negre); }
+.tria[data-linia="eco"] .tela { background: var(--pedra); isolation: isolate; }
+.tria .tela .falco { width: 44%; transition: scale .6s cubic-bezier(.2, .7, .2, 1); }
+.tria:hover .tela .falco { scale: 1.06; }
+.tria .tela img { width: 100%; height: 100%; object-fit: cover; transition: scale .6s cubic-bezier(.2, .7, .2, 1); }
+.tria:hover .tela img { scale: 1.03; }
+.tria .peu-tria { display: block; padding-top: 18px; color: var(--suau); font-size: 15px; }
+.tria .peu-tria b { display: block; font-weight: 400; font-size: clamp(20px, 2vw, 26px); color: var(--tinta); }
+.tria u { display: inline-block; margin-top: 6px; color: var(--tinta); text-underline-offset: 5px; }
+@media (max-width: 640px) { .parell { grid-template-columns: 1fr; gap: 40px; } }
+
+/* ---------- Blocs ---------- */
+.bloc { padding: clamp(56px, 8vw, 112px) var(--marge); border-top: 1px solid var(--ratlla); }
+.bloc > * { max-width: 1240px; margin-left: auto; margin-right: auto; }
+.titol { text-align: center; margin-bottom: clamp(32px, 5vw, 64px); }
+.titol h2 { font-size: clamp(28px, 3.4vw, 44px); line-height: 1.2; text-wrap: balance; }
+.titol p { max-width: 60ch; margin: 16px auto 0; color: var(--suau); }
+.sub { text-align: center; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.2; margin-top: clamp(56px, 8vw, 104px); margin-bottom: clamp(24px, 3vw, 40px); }
+h3 { font-size: clamp(20px, 2vw, 26px); line-height: 1.25; }
+h4 { font-size: 19px; line-height: 1.3; }
+.avis, .lletra-petita { font-size: 14px; color: var(--suau); max-width: 70ch; margin-top: 24px; }
+.bloc > .avis { text-align: center; }
+.entrada { max-width: 60ch; text-align: center; margin-bottom: 36px; color: var(--suau); }
+.fitxa > div { padding: 11px 0; border-top: 1px solid var(--ratlla); display: grid; grid-template-columns: 9em 1fr; gap: 14px; }
+.fitxa dt { color: var(--suau); font-size: 14px; }
+.fitxa dd { font-size: 15.5px; }
+
+/* ---------- Catàleg ---------- */
+#commuta { margin-top: 24px; }
+.peces { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-flow: dense; gap: 16px; align-items: start; }
+.fila { display: block; width: 100%; }
+.fila .foto { display: flex; align-items: flex-end; aspect-ratio: 4 / 5; background: var(--pedra); padding: 12px; font-size: 12px; color: #9a9792; overflow: hidden; }
+.fila .foto.plena { padding: 0; }
+.fila .foto img { width: 100%; height: 100%; object-fit: cover; transition: scale .6s cubic-bezier(.2, .7, .2, 1); }
+.fila:hover .foto img { scale: 1.03; }
+.detall .gran { width: 100%; margin-bottom: 14px; }
+.fila .nom { display: block; margin-top: 14px; font-size: 18px; font-weight: 400; }
+.fila .preu { display: block; font-size: 15px; }
+.fila .mes { display: inline-block; margin-top: 6px; font-size: 14px; color: var(--suau); text-decoration: underline; text-underline-offset: 5px; }
+.fila:hover .mes { color: var(--tinta); }
+.detall { padding-top: 14px; }
+/* La peça oberta ocupa tota la fila: foto a l'esquerra, les tres vistes i la fitxa a la dreta */
+.peca:has(.fila[aria-expanded="true"]) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px 32px; align-items: start; }
+.peca:has(.fila[aria-expanded="true"]) .detall { padding-top: 0; }
+@media (max-width: 860px) { .peca:has(.fila[aria-expanded="true"]) { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .peces { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .peces { grid-template-columns: 1fr; gap: 36px; } }
+
+/* ---------- Dues línies ---------- */
+.duet { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 96px); }
+.linia { display: flex; flex-direction: column; gap: 12px; }
+.linia h3 { text-align: center; }
+.linia > p { text-align: center; color: var(--suau); min-height: 3.2em; }
+@media (max-width: 760px) { .duet { grid-template-columns: 1fr; } .linia > p { min-height: 0; } }
+
+/* ---------- Marca ---------- */
+.marca-graella { display: grid; justify-items: center; text-align: center; }
+.marca-graella article { display: flex; flex-direction: column; gap: 12px; }
+.marca-graella p { max-width: 54ch; color: var(--suau); }
+.valors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0 clamp(28px, 5vw, 72px); }
+.valors article { padding: 20px 0 24px; border-top: 1px solid var(--ratlla); display: flex; flex-direction: column; gap: 8px; }
+.valors p { font-size: 15.5px; color: var(--suau); }
+
+/* ---------- Materials ---------- */
+.origen { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 96px); }
+.origen article { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--tinta); padding-top: 22px; }
+.origen h3 { font-size: clamp(26px, 3vw, 40px); line-height: 1.1; }
+.origen p { max-width: 52ch; }
+.segells { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(28px, 6vw, 96px); margin-top: clamp(40px, 6vw, 72px); }
+.segells article { border-top: 1px solid var(--ratlla); padding-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+.segells article p { color: var(--suau); max-width: 48ch; }
+.segells .lletra-petita { grid-column: 1 / -1; }
+@media (max-width: 860px) { .origen, .segells { grid-template-columns: 1fr; } .segells article + article { margin-top: 24px; } }
+
+/* ---------- Botiga ---------- */
+.botiga { display: grid; grid-template-columns: 1.2fr 1.2fr 1fr; gap: clamp(28px, 4vw, 64px); align-items: start; }
+.botiga article { display: flex; flex-direction: column; gap: 12px; }
+.adreca h3 { font-size: clamp(26px, 2.8vw, 38px); line-height: 1.15; }
+.adreca .petit { order: -1; color: var(--suau); font-size: 15px; }
+.adreca .mono { color: var(--suau); }
+.adreca .fitxa > div { grid-template-columns: 7em 1fr; }
+.taula { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+.taula th { text-align: left; font-weight: 300; font-size: 14px; color: var(--suau); padding: 0 10px 10px 0; }
+.taula td { padding: 11px 10px 11px 0; border-top: 1px solid var(--ratlla); vertical-align: top; }
+.llista li { padding: 11px 0; border-top: 1px solid var(--ratlla); font-size: 15.5px; }
+@media (max-width: 960px) { .botiga { grid-template-columns: 1fr; } }
+
+/* ---------- Peu ---------- */
+.peu { background: var(--pedra); color: var(--suau); padding: clamp(28px, 4vw, 48px) var(--marge); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 14.5px; }
+.peu b { font-weight: 400; font-size: 17px; color: var(--tinta); letter-spacing: .12em; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .tria .tela .falco, .barres-dades .barra, .pill { transition: none; }
+}
