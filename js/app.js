@@ -68,13 +68,13 @@
     $("#peces").innerHTML = D.peces.filter(p => p.linia === linia).map(p => {
       const oberta = obertes.has(p.id);
       return `<li class="peca${p.img ? " amb-foto" : ""}">
-        <button type="button" class="fila" data-id="${p.id}" aria-expanded="${oberta}">
+        <button type="button" class="fila" data-id="${p.id}" aria-expanded="${oberta}" aria-controls="fitxa-${p.id}">
           <span class="foto${p.img ? " plena" : ""}">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : D.ui.senseFoto}</span>
           <span class="nom">${esc(p.nom)}</span>
           <span class="preu">${esc(p.pvp)}</span>
-          <span class="mes">${D.ui.fitxa}</span>
+          <span class="mes">${oberta ? D.ui.tancaFitxa : D.ui.fitxa}</span>
         </button>
-        <div class="detall"${oberta ? "" : " hidden"}>
+        <div class="detall" id="fitxa-${p.id}"${oberta ? "" : " hidden"}>
           ${p.imgGran ? `<div class="galeria">${["esquena", "detall"].map(v =>
             `<img src="${esc(p.imgGran.replace(".jpg", `-${v}.jpg`))}" alt="${esc(p.nom)}: ${D.ui.vistes[v]}">`).join("")}</div>` : ""}
           <dl class="fitxa">${dl(files(p))}</dl>
@@ -89,6 +89,7 @@
     obre ? obertes.add(b.dataset.id) : obertes.delete(b.dataset.id);
     b.setAttribute("aria-expanded", String(obre));
     b.nextElementSibling.hidden = !obre;
+    b.querySelector(".mes").textContent = obre ? D.ui.tancaFitxa : D.ui.fitxa;
   });
   function triaLinia(k) {
     linia = k;

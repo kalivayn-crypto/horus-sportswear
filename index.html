@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ca">
 <head>
 <meta charset="utf-8">
@@ -8,19 +8,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estils.css?v=2">
+<link rel="stylesheet" href="css/estils.css?v=3">
 </head>
 <body data-linia="con">
 
 <!-- Els textos estan en català. La versió en castellà de cada text és a l'atribut data-es. -->
 
-<a class="salta" href="#linies" data-es="Salta al contenido">Salta al contingut</a>
+<a class="salta" href="#contingut" data-es="Salta al contenido">Salta al contingut</a>
 
 <header class="cap">
   <a class="marca" href="#inici" aria-label="HORUS Sportswear, inici" data-es-label="HORUS Sportswear, inicio"><span class="falco tinta"></span></a>
   <div id="idioma" role="group" aria-label="Idioma">
-    <button type="button" data-idioma="ca" aria-pressed="true" lang="ca" aria-label="Català">CA</button>
-    <button type="button" data-idioma="es" aria-pressed="false" lang="es" aria-label="Castellano">ES</button>
+    <button type="button" data-idioma="ca" aria-pressed="true" lang="ca" aria-label="CA, català">CA</button>
+    <button type="button" data-idioma="es" aria-pressed="false" lang="es" aria-label="ES, castellano">ES</button>
   </div>
   <nav aria-label="Seccions" data-es-label="Secciones">
     <a href="#cataleg" data-es="Catálogo">Catàleg</a>
@@ -31,7 +31,7 @@
   </nav>
 </header>
 
-<main>
+<main id="contingut" tabindex="-1">
 
 <!-- PORTADA: imatge de campanya i entrada a les dues línies -->
 <section class="portada" id="inici">
@@ -50,7 +50,7 @@
 <!-- CATÀLEG de la línia triada -->
 <section class="bloc" id="cataleg">
   <header class="titol">
-    <h2 id="cataleg-titol"></h2>
+    <h2 id="cataleg-titol" aria-live="polite"></h2>
     <p id="cataleg-text"></p>
     <div class="pills" id="commuta" role="group" aria-label="Línia" data-es-label="Línea">
       <button type="button" class="pill" data-linia="con" aria-pressed="true" data-es="Convencional">Convencional</button>
@@ -143,7 +143,7 @@
     <article>
       <h3 data-es="Plazos de entrega">Terminis de lliurament</h3>
       <table class="taula">
-        <thead><tr><th data-es="Destino">Destinació</th><th data-es="Operador">Operador</th><th data-es="Plazo">Termini</th></tr></thead>
+        <thead><tr><th scope="col" data-es="Destino">Destinació</th><th scope="col" data-es="Operador">Operador</th><th scope="col" data-es="Plazo">Termini</th></tr></thead>
         <tbody id="lliuraments"></tbody>
       </table>
       <p class="lletra-petita" data-es="Plazos orientativos: pueden variar según la disponibilidad de los productos, los días festivos y las incidencias del transporte.">Terminis orientatius: poden variar segons la disponibilitat dels productes, els dies festius i les incidències del transport.</p>
@@ -172,7 +172,7 @@
   </div>
 </footer>
 
-<script src="js/dades.js?v=2"></script>
-<script src="js/app.js?v=2"></script>
+<script src="js/dades.js?v=3"></script>
+<script src="js/app.js?v=3"></script>
 </body>
 </html>

@@ -5,6 +5,7 @@
 window.HORUS = {
   ui: {
     pendent: { ca: "Pendent", es: "Pendiente" },
+    tancaFitxa: { ca: "Amagar la fitxa", es: "Ocultar la ficha" },
     senseFoto: { ca: "Foto pendent", es: "Foto pendiente" },
     vistes: { esquena: { ca: "esquena", es: "espalda" }, detall: { ca: "detall", es: "detalle" } },
     fitxa: { ca: "Veure la fitxa", es: "Ver la ficha" },
