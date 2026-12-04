@@ -75,7 +75,8 @@
           <span class="mes">${D.ui.fitxa}</span>
         </button>
         <div class="detall"${oberta ? "" : " hidden"}>
-          ${p.imgGran ? `<img class="gran" src="${esc(p.imgGran)}" alt="${esc(p.nom)}: ${D.ui.vistes}" loading="lazy">` : ""}
+          ${p.imgGran ? `<div class="galeria">${["esquena", "detall"].map(v =>
+            `<img src="${esc(p.imgGran.replace(".jpg", `-${v}.jpg`))}" alt="${esc(p.nom)}: ${D.ui.vistes[v]}">`).join("")}</div>` : ""}
           <dl class="fitxa">${dl(files(p))}</dl>
         </div>
       </li>`;
