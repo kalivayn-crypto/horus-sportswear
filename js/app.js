@@ -57,8 +57,7 @@
     return [
       [f.teixit, esc(p.teixit)],
       [f.gramatge, esc(p.gramatge)],
-      [f.plastic, esc(l.plastic)],
-      [f.certificats, esc(p.certificats || l.certificats)]
+      ...(p.linia === "eco" ? [[f.certificats, esc(l.certificats)]] : [])
     ];
   }
   function pintaCataleg() {
@@ -104,10 +103,11 @@
 
   /* ---- Dues línies, costat a costat ---- */
   function pintaLinies() {
+    if (!$("#duet")) return;
     const f = D.ui.files;
     $("#duet").innerHTML = ["con", "eco"].map(k => {
       const l = D.linies[k];
-      const preus = D.peces.filter(p => p.linia === k).map(p => [D.tipus[p.tipus], esc(p.pvp)]);
+      const preus = Object.keys(D.tipus).map(t => D.peces.find(p => p.linia === k && p.tipus === t)).filter(Boolean).map(p => [D.tipus[p.tipus], esc(p.pvp)]);
       return `<article class="linia" data-linia="${k}">
         <h3>${esc(l.nomLlarg)}</h3>
         <p>${esc(l.posicionament)}</p>
@@ -123,12 +123,13 @@
 
   /* ---- Marca ---- */
   function pintaMarca() {
+    if (!$("#valors")) return;
     $("#valors").innerHTML = D.valors.map(([t, d]) => `<article><h4>${esc(t)}</h4><p>${esc(d)}</p></article>`).join("");
   }
 
   /* ---- Lliuraments ---- */
   function pintaLlistes() {
-    $("#lliuraments").innerHTML = D.lliuraments.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+    $("#lliuraments").innerHTML = D.lliuraments.map(r => `<tr>${[r[0], r[2]].map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
   }
 
   /* ---- Pinta-ho tot en l'idioma actiu ---- */
