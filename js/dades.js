@@ -52,7 +52,7 @@ window.HORUS = {
       posicionament: { ca: "Preus similars als del mercat", es: "Precios similares a los del mercado" }
     },
     eco: {
-      img: "assets/peces/eco-dessuadora-esquena.jpg",
+      img: "assets/peces/mes-dessuadora-cru-esquena.jpg",
       nom: { ca: "ECO", es: "ECO" },
       nomLlarg: { ca: "Línia ECO", es: "Línea ECO" },
       prefix: "ECO",
@@ -73,7 +73,7 @@ window.HORUS = {
   },
 
   peces: [
-    { id: "con-sam", linia: "con", tipus: "samarreta", sku: "CON-SAM", img: "assets/peces/con-samarreta-davant.jpg", imgGran: "assets/peces/con-samarreta.jpg",
+    { id: "con-sam", linia: "con", tipus: "samarreta", sku: "CON-SAM", img: "assets/peces/mes-samarreta-negre-davant.jpg", imgGran: "assets/peces/mes-samarreta-negre.jpg",
       nom: { ca: "Samarreta esportiva", es: "Camiseta deportiva" },
       teixit: { ca: "Cotó", es: "Algodón" }, gramatge: "180–220 g/m²", pvp: "25,99–30,99 €" },
     { id: "con-des", linia: "con", tipus: "dessuadora", sku: "CON-DES", img: "assets/peces/con-dessuadora-davant.jpg", imgGran: "assets/peces/con-dessuadora.jpg",
@@ -85,7 +85,7 @@ window.HORUS = {
     { id: "eco-sam", linia: "eco", tipus: "samarreta", sku: "ECO-SAM", img: "assets/peces/eco-samarreta-davant.jpg", imgGran: "assets/peces/eco-samarreta.jpg",
       nom: { ca: "Samarreta ECO", es: "Camiseta ECO" },
       teixit: { ca: "Punt senzill (single jersey) de cotó 100% orgànic", es: "Punto liso (single jersey) de algodón 100% orgánico" }, gramatge: "160–180 g/m²", pvp: "35,99–40,99 €" },
-    { id: "eco-des", linia: "eco", tipus: "dessuadora", sku: "ECO-DES", img: "assets/peces/eco-dessuadora-davant.jpg", imgGran: "assets/peces/eco-dessuadora.jpg",
+    { id: "eco-des", linia: "eco", tipus: "dessuadora", sku: "ECO-DES", img: "assets/peces/mes-dessuadora-cru-davant.jpg", imgGran: "assets/peces/mes-dessuadora-cru.jpg",
       nom: { ca: "Dessuadora ECO", es: "Sudadera ECO" },
       teixit: { ca: "Felpa (French terry) de cotó 100% orgànic", es: "Felpa (French terry) de algodón 100% orgánico" }, gramatge: "450 g/m²", pvp: "70,99–80,99 €" },
     { id: "eco-pan", linia: "eco", tipus: "joggers", sku: "ECO-PAN", img: "assets/peces/joggers-puntades-cru-davant.jpg", imgGran: "assets/peces/joggers-puntades-cru.jpg",
@@ -123,7 +123,13 @@ window.HORUS = {
       teixit: { ca: "Felpa (French terry) de cotó 100% orgànic", es: "Felpa (French terry) de algodón 100% orgánico" }, gramatge: "450 g/m²", pvp: "70,99–80,99 €" },
     { id: "eco-des-relleu", linia: "eco", tipus: "dessuadora", img: "assets/peces/gofrat-plomes-dessuadora-davant.jpg", imgGran: "assets/peces/gofrat-plomes-dessuadora.jpg",
       nom: { ca: "Dessuadora ECO «Plomes en relleu»", es: "Sudadera ECO «Plumas en relieve»" },
-      teixit: { ca: "Felpa (French terry) de cotó 100% orgànic", es: "Felpa (French terry) de algodón 100% orgánico" }, gramatge: "450 g/m²", pvp: "70,99–80,99 €" }
+      teixit: { ca: "Felpa (French terry) de cotó 100% orgànic", es: "Felpa (French terry) de algodón 100% orgánico" }, gramatge: "450 g/m²", pvp: "70,99–80,99 €" },
+    { id: "con-pan-fulles", linia: "con", tipus: "joggers", img: "assets/peces/mes-joggers-negre-davant.jpg", imgGran: "assets/peces/mes-joggers-negre.jpg",
+      nom: { ca: "Pantalons joggers «Fulles»", es: "Pantalones joggers «Hojas»" },
+      teixit: { ca: "Felpa, amb punys i butxaques amb cremallera", es: "Felpa, con puños y bolsillos con cremallera" }, gramatge: "280–350 g/m²", pvp: "35,99–45,99 €" },
+    { id: "eco-pan-fulles", linia: "eco", tipus: "joggers", img: "assets/peces/mes-joggers-cru-davant.jpg", imgGran: "assets/peces/mes-joggers-cru.jpg",
+      nom: { ca: "Pantalons joggers ECO «Fulles»", es: "Pantalones joggers ECO «Hojas»" },
+      teixit: { ca: "Felpa de cotó 100% orgànic", es: "Felpa de algodón 100% orgánico" }, gramatge: "380 g/m²", pvp: "50,99–60,99 €" }
   ],
 
   tipus: {
